@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:tutorial07/database.dart';
 import 'package:tutorial07/model/filme_model.dart';
@@ -21,7 +23,7 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('CineFlutter'),
+          title: const Text('CineFlutte   r'),
           backgroundColor: const Color.fromARGB( 78, 117, 215, 1),
         ),
 
@@ -30,7 +32,6 @@ class _MainAppState extends State<MainApp> {
           itemBuilder: (context, index) {
             final filme = filmes[index];
 
-            // Define a cor da estrela
             Color corEstrela =
                 filme.imdb > 8.5 ? Colors.amber : Colors.grey;
 
@@ -60,7 +61,6 @@ class _MainAppState extends State<MainApp> {
                 print('Clicou em: ${filme.titulo}');
               },
 
-              // LongPress implementado
               onLongPress: () {
                 print('Clicou LongPress em: ${filme.titulo}');
               },
@@ -70,4 +70,7 @@ class _MainAppState extends State<MainApp> {
       ),
     );
   }
+}
+
+class Row {
 }
