@@ -89,9 +89,59 @@ class _AgendamentoEventoTelaState extends State<AgendamentoEventoTela> {
       context: context, 
       initialTime: _horarioSelecionado,
     );
-    if (horario != )
+    if (horario != null && horario != _horarioSelecionado) {
+      setState(() {
+        _horarioSelecionado = horario;
+      });
+      print(
+        '[DEBUG - TimePicker] Horário selecionado: ${horario.format(context)}',
+        );
+    }
   }
- 
 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Novo Evento Social'),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
 
+            Text(
+              'Data e Horário',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    icon: const Icon(Icons.calendar_today),
+                     label: Text(
+                      '${_dataSelecionada.day}/${_dataSelecionada.month}/${_dataSelecionada.year}',
+                     ),
+                     onPressed: () => _selecionarData(context),
+                     ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        icon: const Icon(Icons.access_time),
+                         label: Text(_horarioSelecionado.format(context)),
+                         onPressed: () => _selecionarHorario(context),
+                         ),
+                        ),
+              ],
+            ),
+            const Divider(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
 }
